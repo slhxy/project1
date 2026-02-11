@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>暗涌的潮汐 | 科普真相</title>
+    <style>
+        :root {
+            --base-blue: #94a3b8;
+            --text-main: #f8fafc;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background-color: #1e293b; /* 稍深一点的灰蓝，利于沉浸阅读 */
+            color: var(--text-main);
+            font-family: "Source Han Serif SC", "serif";
+            line-height: 2;
+        }
+
+        /* 顶部装饰条 */
+        .top-bar {
+            height: 5px;
+            background: linear-gradient(to right, var(--base-blue), transparent);
+        }
+
+        /* 返回按钮：极简 */
+        .back-nav {
+            padding: 40px 10%;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+        .back-nav a { color: var(--base-blue); text-decoration: none; transition: 0.3s; }
+        .back-nav a:hover { color: white; }
+
+        /* 内容主体 */
+        article {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 60px 20px 150px;
+        }
+
+        /* 关键字调节：标题 */
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600; /* 加粗 */
+            letter-spacing: 12px;
+            margin-bottom: 80px;
+            text-align: center;
+        }
+
+        /* 关键字调节：科普条目 */
+        .fact-box {
+            margin-bottom: 70px;
+            border-left: 1px solid rgba(255,255,255,0.2);
+            padding-left: 30px;
+        }
+
+        .fact-box h2 {
+            font-size: 1.2rem;
+            font-weight: 600; /* 加粗 */
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .fact-box p {
+            font-size: 0.95rem;
+            font-weight: 200; /* 极细，方便你调节 */
+            opacity: 0.8;
+            text-align: justify;
+        }
+
+        /* 引用权威说明 */
+        .source-link {
+            font-size: 0.8rem;
+            margin-top: 15px;
+            display: block;
+            color: var(--base-blue);
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar"></div>
+    
+    <nav class="back-nav">
+        <a href="index.html">← 返回首页</a>
+    </nav>
+
+    <article>
+        <h1>暗涌的潮汐</h1>
+
+        <!-- 条目 1 -->
+        <div class="fact-box">
+            <h2>「热浪」的假象</h2>
+            <p>
+                根据 [美国国家老龄化研究所 (NIA)](https://www.nia.nih.gov) 的权威定义，这种突如其来的燥热并非环境升温。
+                这是下丘脑——我们身体的恒温器——因为激素水平剧烈波动而发出的“虚假警报”。
+            </p>
+        </div>
+
+        <!-- 条目 2 -->
+        <div class="fact-box">
+            <h2>「失语」的瞬间</h2>
+            <p>
+                脑雾（Brain Fog）是更年期常见的认知波动。她可能突然忘记简单的词汇或邻居的名字。
+                作为子女，我们要理解这是神经递质在转型期的短暂失衡，而不是她“变老了”。
+            </p>
+        </div>
+    </article>
+</body>
+</html>

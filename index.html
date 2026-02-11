@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>蓝色的波动 | 陪伴母亲</title>
+    <style>
+        :root {
+            --soft-blue: #94a3b8;
+            --nav-idle: rgba(255, 255, 255, 0.45);
+            --nav-hover: #ffffff;
+        }
+
+        body, html { 
+            margin: 0; padding: 0; height: 100vh; overflow: hidden;
+            background-color: var(--soft-blue);
+            font-family: "Source Han Serif SC", "Noto Serif CJK SC", serif;
+            color: #f8fafc;
+        }
+
+        /* 沉浸式全屏背景 */
+        .hero-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(71, 85, 105, 0.45), var(--soft-blue)), 
+                        url('mother.jpg') center/cover no-repeat;
+            z-index: 1; filter: contrast(0.95) saturate(0.85);
+        }
+
+        /* 动态尘埃 Canvas */
+        #canvas-dust { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+
+        /* 导航区布局：加宽间距 */
+        nav {
+            position: fixed; top: 0; width: 100%; height: 150px;
+            display: flex; 
+            justify-content: space-evenly; 
+            align-items: center;
+            z-index: 1000;
+            padding: 0 12%; 
+            box-sizing: border-box;
+        }
+
+        .nav-item {
+            position: relative;
+            text-align: center;
+            cursor: pointer;
+            width: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 导航主文字：加粗并增加清晰度对比 */
+        .nav-link {
+            text-decoration: none; 
+            color: var(--nav-idle);
+            font-size: 1.1rem; 
+            font-weight: 600; /* 加粗：突出视觉核心 */
+            letter-spacing: 5px; 
+            transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+            filter: blur(2px); /* 初始模糊更重，突出真相大白的感觉 */
+            display: block;
+            padding-bottom: 10px; /* 预留与诠释文字的固定距离 */
+        }
+
+        /* 诠释文字：纤细且清晰分离 */
+        .nav-desc {
+            position: absolute;
+            top: 30px; /* 调整高度使其在加粗标题下方约一行的位置 */
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0);
+            letter-spacing: 3px;
+            transition: all 0.6s ease-out;
+            pointer-events: none;
+            font-weight: 300; /* 保持纤细，形成视觉粗细对比 */
+            white-space: nowrap;
+            opacity: 0;
+        }
+
+        /* 悬停交互：文字变清晰、变亮、诠释下浮 */
+        .nav-item:hover .nav-link {
+            color: var(--nav-hover);
+            filter: blur(0px);
+            transform: scale(1.05); /* 稍微放大增加灵动感 */
+        }
+
+        .nav-item:hover .nav-desc {
+            color: rgba(255, 255, 255, 0.75);
+            opacity: 1;
+            transform: translateY(5px); /* 悬停时向下平滑位移 */
+        }
+
+        /* 核心叙事中心保持不变 */
+        .hero-content {
+            position: relative; z-index: 10;
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+        }
+        .role-tag { display: inline-block; padding: 5px 22px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.15); border-radius: 40px; font-size: 0.72rem; margin-bottom: 35px; letter-spacing: 3px; opacity: 0.8; }
+        .text-box h1 { font-size: 3.5rem; font-weight: 200; letter-spacing: 20px; margin: 0 0 30px 0; }
+        .text-box p { font-size: 1.05rem; line-height: 2.8; opacity: 0.75; font-style: italic; max-width: 580px; letter-spacing: 2px; }
+    :root {
+    --soft-blue: #94a3b8;
+    --nav-idle: rgba(255, 255, 255, 0.45);
+    --nav-hover: #ffffff;
+		}
+</style>
+</head>
+<body>
+
+    <div class="hero-bg"></div>
+    <canvas id="canvas-dust"></canvas>
+nav {
+    position: fixed; top: 0; width: 100%; height: 140px;
+    display: flex; 
+    justify-content: space-evenly; 
+    align-items: center;
+    z-index: 1000;
+    padding: 0 5%; /* 手机端缩小侧边距 */
+    box-sizing: border-box;
+}
+
+.nav-item {
+    position: relative;
+    text-align: center;
+    cursor: pointer;
+    flex: 1; /* 手机端平分宽度 */
+}
+
+.nav-link {
+    text-decoration: none; 
+    color: var(--nav-idle);
+    font-size: 1.1rem; 
+    font-weight: 600; 
+    letter-spacing: 4px; /* 手机端稍微缩小间距防止换行 */
+    transition: all 0.7s ease;
+    filter: blur(2px);
+    display: block;
+}
+
+.nav-desc {
+    position: absolute;
+    top: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90vw; /* 关键：手机端让说明文字可以更宽，防止挤压 */
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0);
+    letter-spacing: 2px;
+    transition: all 0.6s ease;
+    pointer-events: none;
+    font-weight: 300;
+}
+
+/* ============================================================ */
+/* [V1.3 移动端适配关键字调节] */
+@media (max-width: 768px) {
+    nav {
+        height: 100px;
+        padding: 0 2%;
+    }
+    
+    .nav-link {
+        font-size: 1rem; /* 调节参数：手机端导航字号 */
+        letter-spacing: 2px; /* 调节参数：手机端字间距 */
+    }
+
+    .nav-desc {
+        top: 35px; /* 调节参数：手机端诠释文字与标题的距离 */
+        font-size: 0.6rem;
+        transform: translateX(-30%) scale(0.9); /* 稍微缩小说明文字 */
+    }
+
+    .text-box h1 {
+        font-size: 2rem; /* 调节参数：手机端主标题大小 */
+        letter-spacing: 8px;
+    }
+
+    .text-box p {
+        font-size: 0.85rem; /* 调节参数：手机端旁白大小 */
+        max-width: 80%;
+        margin: 20px auto;
+    }
+}
+/* ============================================================ */
+    <nav>
+        <div class="nav-item">
+            <a href="tide.html" class="nav-link">暗涌的潮汐</a>
+            <span class="nav-desc">读懂那些不被看见的波动</span>
+        </div>
+        <div class="nav-item">
+            <a href="#" class="nav-link">微光缝补</a>
+            <span class="nav-desc">缝合她日渐破碎的安稳</span>
+        </div>
+        <div class="nav-item">
+            <a href="#" class="nav-link">长椅回声</a>
+            <span class="nav-desc">每一声叹息在这里都有共鸣</span>
+        </div>
+    </nav>
+
+    <div class="hero-content">
+        <span class="role-tag">写给妈妈的网页</span>
+        <div class="text-box">
+            <h1>蓝色的波动</h1>
+            <p>“最近，妈妈好像总是在发呆，窗外的落日都能让她看很久。<br>
+            我想，她不是变了，只是在经历一场没人告诉她怎么走的旅程。”</p>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas-dust');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        class Dust {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 100;
+                this.size = Math.random() * 1.6;
+                this.speed = Math.random() * 0.2 + 0.05;
+                this.opacity = Math.random() * 0.4;
+                this.drift = (Math.random() - 0.5) * 0.12;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+            }
+            update() {
+                this.y -= this.speed; this.x += this.drift;
+                if (this.y < -10) this.reset();
+            }
+        }
+        function init() { resize(); for(let i=0; i<110; i++) particles.push(new Dust()); animate(); }
+        function animate() { ctx.clearRect(0, 0, canvas.width, canvas.height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animate); }
+        window.addEventListener('resize', resize);
+        init();
+    </script>
+</body>
+</html>
